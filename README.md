@@ -30,7 +30,7 @@ lassen. Die Demo fragt: **Welche Tische passen zu den Gruppen von morgen, und wa
 
 | Verfahren | Wie es arbeitet | Grenze |
 |---|---|---|
-| **Ereignissimulation** | Poisson-Ankünfte, Tischwahl, Kombination, Warteschlange, Grundriss (`rtm_algorithm.py`) | Läufe mit endlicher Länge, Standardfehler wird angegeben |
+| **Ereignisdiskrete Simulation** | Poisson-Ankünfte, Tischwahl, Kombination, Warteschlange, Grundriss (`rtm_algorithm.py`) | Läufe mit endlicher Länge, Standardfehler wird angegeben |
 | **Exakte Markov-Kette** | stationäre Verteilung über Besetzungszustände (Tischarten statt einzelner Tische; `rtm_exact.py`), nur erreichbare Zustände | gilt für Geduld 0 und Kombination aus, nur 2er oder beliebig; keine Nachbarschaft; kombinierte Gruppen haben die Dauer Exp(Mittel + Umbauzeit), die Simulation Exp(Mittel) + Umbauzeit (gleiches Mittel, andere Verteilung; gemessener Unterschied höchstens 0,24 %, siehe Test) |
 | **Kaufman-Roberts** | idealer Pool ohne Tischform | Annahme: Verweildauern exponentiell; für feste Tische gilt die Rekursion nicht |
 | **Reservierungsabend** | Annahme nach geplanter Dauer, lognormale wirkliche Dauer (`rtm_reserve.py`) | sieben Tische, 22 Anfragen, ein Raster von 30 Minuten |
@@ -93,7 +93,7 @@ Alle Zahlen stammen aus `data/rtm_results.json` (`tools/make_results.py`) und we
 | `requirements-dev.txt` | Laufzeit plus pytest |
 | `requirements.txt` | Laufzeit-Bibliotheken (ungepinnt) |
 | `tools/make_results.py` | erzeugt `data/rtm_results.json` mit festen Zufalls-Seeds |
-| `rtm_algorithm.py` | Kern: Ereignissimulation, Tischwahl, Studie über mehrere Läufe |
+| `rtm_algorithm.py` | Kern: Ereignisdiskrete Simulation, Tischwahl, Studie über mehrere Läufe |
 | `rtm_constants.py` | Regler-Grenzen, Verteilungen, Farben, Presets |
 | `rtm_evaluation.py` | Verdikte (reine Funktionen), Regret-Matrix, Auswertung der Messreihen |
 | `rtm_exact.py` | exakte Markov-Kette, Kaufman-Roberts, optimale Annahme im Pool |

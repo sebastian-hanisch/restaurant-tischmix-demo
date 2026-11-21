@@ -58,7 +58,7 @@ def test_falsch_geschaetzter_mix_mit_kombination(key, worst, robust, robust_loss
 
 
 def test_vierte_verteilung_aendert_nichts_am_befund():
-    """Ohne die Verteilung „gemischt“ (drei Verteilungen) bleiben der größte Verlust, der robuste Mix und sein Bedauern gleich."""
+    """Ohne die Verteilung „gemischt“ (drei Verteilungen) bleiben der größte Verlust, der robuste Mix und sein Regret gleich."""
     three = [r for r in ROWS if r["dist"] != "gemischt"]
     for key, worst in (("none", 54.3), ("alle0", 15.8), ("alle10", 15.9), ("alle20", 16.2)):
         losses = []
@@ -173,7 +173,7 @@ def test_alle_messdaten_nutzen_dieselben_annahmen_wie_die_app():
 
 
 def test_bedauern_als_anteil_verlorener_gaeste():
-    """Das Bedauern r (so viel mehr Gäste bedient der beste Mix) als Anteil der möglichen Gäste, den der gewählte Mix verliert: 100 · r / (100 + r)."""
+    """Der Regret r (so viel mehr Gäste bedient der beste Mix) als Anteil der möglichen Gäste, den der gewählte Mix verliert: 100 · r / (100 + r)."""
     m = ev.regret_matrix(ROWS, "none")
     assert [round(ev.lost_share(x), 1) for x in (m["worst"][0], m["loss"][("paare", "gross")], m["loss"][("gross", "klein")], m["robust_loss"])] == [35.2, 24.2, 30.0, 11.1]
     assert sum(1 for v in m["loss"].values() if ev.lost_share(v) > 10.0) == 6 and sum(1 for v in m["loss"].values() if v > 10.0) == 7

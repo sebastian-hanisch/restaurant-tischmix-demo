@@ -1,4 +1,4 @@
-"""Kern: Ereignissimulation des Restaurants (Gruppen kommen als Poisson-Strom, werden an einen Tisch oder eine Tischkombination gesetzt oder warten).
+"""Kern: Ereignisdiskrete Simulation des Restaurants (Gruppen kommen als Poisson-Strom, werden an einen Tisch oder eine Tischkombination gesetzt oder warten).
 
 * Ankünfte: Poisson mit der Rate `Params.rate`; Gruppengröße nach der Verteilung; Verweildauer exponentiell mit dem Mittel 45 + 10 · Größe Minuten.
 * Tischwahl: Best-Fit (kleinster freier Einzeltisch, der passt) oder Worst-Fit (größter freier Einzeltisch, der passt); passt kein Einzeltisch und ist Kombination erlaubt,

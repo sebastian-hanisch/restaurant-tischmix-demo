@@ -63,7 +63,7 @@ def build_occupancy(study):
 
 
 def build_regret(matrix: dict, dists):
-    """Bedauern in Prozent (so viel mehr Gäste bedient der beste Mix): Zeile = Verteilung, für die der Mix gewählt wurde, Spalte = wirkliche Verteilung."""
+    """Regret in Prozent (so viel mehr Gäste bedient der beste Mix): Zeile = Verteilung, für die der Mix gewählt wurde, Spalte = wirkliche Verteilung."""
     z = [[matrix["loss"][(a, w)] for w in dists] for a in dists]
     fig = go.Figure(go.Heatmap(z=z, x=list(dists), y=list(dists), colorscale=[[0, "#e3efe9"], [1, C.COLOR_BAD]], zmin=0, zmax=max(60.0, max(max(r) for r in z)), showscale=False,
                                text=[[f"{v:.1f} %".replace(".", ",") for v in r] for r in z], texttemplate="%{text}", xgap=3, ygap=3,

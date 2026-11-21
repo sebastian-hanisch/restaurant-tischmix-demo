@@ -90,18 +90,18 @@ def best_design(rows: list, dist: str, key: str) -> tuple:
 
 
 def regret_of(rows: list, design, actual: str, key: str) -> float:
-    """Bedauern des Mixes `design`: wie viel mehr Gäste der beste Mix für die wirkliche Verteilung bedient, in Prozent der Gäste des gewählten Mixes (G_best / G_gewählt − 1).
+    """Regret des Mixes `design`: wie viel mehr Gäste der beste Mix für die wirkliche Verteilung bedient, in Prozent der Gäste des gewählten Mixes (G_best / G_gewählt − 1).
     Als Anteil der möglichen Gäste, den der gewählte Mix verliert, siehe `lost_share`."""
     return 100.0 * (mix_value(rows, actual, best_design(rows, actual, key), key) / mix_value(rows, actual, design, key) - 1.0)
 
 
 def lost_share(regret_percent: float) -> float:
-    """Anteil der möglichen Gäste, den ein Mix mit dem Bedauern `regret_percent` (Prozent, G_best / G − 1) verliert: 100 · r / (100 + r)."""
+    """Anteil der möglichen Gäste, den ein Mix mit dem Regret `regret_percent` (Prozent, G_best / G − 1) verliert: 100 · r / (100 + r)."""
     return 100.0 * regret_percent / (100.0 + regret_percent)
 
 
 def regret_matrix(rows: list, key: str) -> dict:
-    """Wenn der Mix für die Verteilung `assumed` gewählt wurde und `actual` eintritt: Bedauern in Prozent. Dazu das größte Bedauern und der robuste Mix."""
+    """Wenn der Mix für die Verteilung `assumed` gewählt wurde und `actual` eintritt: Regret in Prozent. Dazu der größte Regret und der robuste Mix."""
     dists = list(C.DISTRIBUTIONS)
     best = {d: best_design(rows, d, key) for d in dists}
     loss = {(a, w): regret_of(rows, best[a], w, key) for a in dists for w in dists}
@@ -192,7 +192,7 @@ def verdict_reserve(studies: list, w: float, c: float) -> tuple:
 
 # ---------------------------------------------------------------------------------------------- Auswertung der vorgerechneten Messreihen
 def halte_table(rows: list) -> list:
-    """Je Umbauzeit: Zuwachs des besten kombinierbaren Mixes gegen den besten dedizierten (je Verteilung), größtes Bedauern einer falschen Annahme, robuster Mix und Zahl der Fälle,
+    """Je Umbauzeit: Zuwachs des besten kombinierbaren Mixes gegen den besten dedizierten (je Verteilung), größter Regret einer falschen Annahme, robuster Mix und Zahl der Fälle,
     in denen Kombination (derselbe Mix) schlechter ist als ohne."""
     dists = list(C.DISTRIBUTIONS)
     out = []
@@ -210,7 +210,7 @@ def halte_table(rows: list) -> list:
 
 
 def geduld_regret(rows: list, patience: float, combine: str) -> float:
-    """Größtes Bedauern einer falschen Annahme (wie viel mehr der beste von drei Mixen bedient) unter den drei Bestmixen OHNE Kombination (je Verteilung einer: (4,4,0), (6,3,0), (0,3,2)), bei der Geduld `patience`; `combine` ist die Regel, mit der alle drei gespielt werden."""
+    """Größter Regret einer falschen Annahme (wie viel mehr der beste von drei Mixen bedient) unter den drei Bestmixen OHNE Kombination (je Verteilung einer: (4,4,0), (6,3,0), (0,3,2)), bei der Geduld `patience`; `combine` ist die Regel, mit der alle drei gespielt werden."""
     worst = 0.0
     for actual in ("paare", "klein", "gross"):
         cells = {r["assumed"]: r["gph"] for r in rows if r["dist"] == actual and r["combine"] == combine and r["patience"] == patience}

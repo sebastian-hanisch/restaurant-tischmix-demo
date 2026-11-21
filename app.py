@@ -302,7 +302,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
             """
 | Verfahren | Was es rechnet | Wofür in der Demo |
 |---|---|---|
-| **Ereignissimulation** | Poisson-Ankünfte, Tischwahl, Kombination, Warteschlange, Grundriss | Live-Rechnung, Grundriss, Nachbarschaft, Geduld |
+| **Ereignisdiskrete Simulation** | Poisson-Ankünfte, Tischwahl, Kombination, Warteschlange, Grundriss | Live-Rechnung, Grundriss, Nachbarschaft, Geduld |
 | **Exakte Markov-Kette** | stationäre Verteilung über Besetzungszustände (Tischarten, keine Nachbarschaft, Geduld 0) | Messreihe der Mixe, Gegenprobe der Simulation |
 | **Kaufman-Roberts** | idealer Sitzplatz-Pool (jede Gruppe belegt ihre Gästezahl an Plätzen) | Pool-Schranke |
 | **Reservierungsabend** | Annahme nach geplanter Dauer, wirkliche Dauer lognormal | Reiter Reservierung |
