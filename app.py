@@ -92,11 +92,11 @@ ASSUMPTIONS_MARKDOWN = """
 | Gruppen kommen als Poisson-Strom; Größen 2, 3, 4, 6 nach einer der vier Verteilungen (gesetzt, nicht aus Daten) | Regler, Modell |
 | Verweildauer exponentiell mit dem Mittel 45 + 10 · Gruppengröße Minuten; gleicher Umsatz je Gast | Modell |
 | Best-Fit setzt eine Gruppe an den kleinsten freien Tisch, der passt; passt keiner, an die kleinste freie Kombination zweier Tische (falls erlaubt) | Regler, Modell |
-| Eine kombinierte Gruppe belegt beide Tische um die Umbauzeit länger (Zusammenstellen und Auseinanderrücken); die Minuten sind gesetzt, keine Quelle nennt Werte | Regler |
+| Eine kombinierte Gruppe belegt beide Tische um die Umbauzeit länger (Zusammenstellen und Auseinanderrücken); die Minuten sind eine Annahme ohne Beleg aus der Literatur | Regler |
 | Geduld konstant: eine Gruppe wartet höchstens so lange; wer nicht passt, lässt die nachfolgenden vorbei | Regler, Modell |
 | Last = angebotene Gastminuten je Platzminute; bei Tischform stehen schon bei Last 1 Plätze an belegten Tischen leer | Regler |
 | Grundriss: Raster mit fünf Spalten, Nachbarschaft nur oben, unten, links, rechts; keine Wege, keine Wände | Modell |
-| Reservierungen: sieben Tische, 22 Anfragen je Abend zu Startzeiten im 30-Minuten-Raster, Dauer lognormal; der Preis w einer abgewiesenen Zusage und die Wartekosten c sind gesetzt | Regler |
+| Reservierungen: sieben Tische, 22 Anfragen je Abend zu Startzeiten im 30-Minuten-Raster, Dauer lognormal; der Preis w je trotz Zusage abgewiesenem Gast und die Wartekosten c sind gesetzt | Regler |
 | Keine Überbuchung, keine No-Shows, keine Gruppenverkleinerung, keine Stoßzeiten, kein leer gehaltener Tisch für eine Kombination | Nicht umgesetzt |
 """
 
@@ -233,7 +233,7 @@ st.markdown(
 r1, r2, r3, r4 = st.columns(4)
 cv = r1.select_slider("Streuung der Dauer (Variationskoeffizient)", options=list(R.CV_CHOICES), value=0.5, key="res_cv", format_func=lambda x: _num(x))
 tol = r2.radio("Wartegrenze (Minuten)", list(R.TOL_CHOICES), index=0, horizontal=True, key="res_tol", format_func=lambda x: f"{x:.0f}")
-price = r3.slider("Preis einer abgewiesenen Zusage (Gäste)", 0.0, 4.0, 2.0, step=0.5, key="res_w", help="Was es kostet, wenn eine zugesagte Gruppe an der Tür abgewiesen wird (Ruf, Verärgerung), in Gästeeinheiten. Gesetzt, nicht gemessen.")
+price = r3.slider("Preis je abgewiesenem Gast mit Zusage (Gäste)", 0.0, 4.0, 2.0, step=0.5, key="res_w", help="Was jeder trotz Zusage an der Tür abgewiesene Gast kostet (Ruf, Verärgerung), in Gästeeinheiten: eine abgewiesene Vierergruppe kostet 4 · w. Gesetzt, nicht gemessen.")
 wcost = r4.slider("Wert einer Wartestunde (Gäste)", 0.0, 1.0, 0.5, step=0.25, key="res_c", help="Was eine Gast-Stunde Warten kostet, in Gästeeinheiten. Gesetzt, nicht gemessen.")
 with st.spinner("Die Abende werden durchgespielt …"):
     live = _reserve_live(cv, tol, 1000, int(seed))
@@ -376,18 +376,18 @@ $$j \, q(j) = \sum_s a_s \, s \, q(j - s).$$
 
 **Regret:** Wird der Mix für die Verteilung $d$ gewählt und tritt $d'$ ein, ist der Regret in Prozent
 $100 \, (G^{*}_{d'} / G_{d'}(\text{Mix}) - 1)$ mit $G^{*}_{d'}$ als Gästen je Stunde des besten Mixes für $d'$ (so viel mehr Gäste bedient der beste Mix); der Anteil der möglichen Gäste, den der gewählte Mix verliert, ist $100 \, r / (100 + r)$ für den Regret $r$.
-**Reservierung:** Nettowert je Abend = bediente Gäste $- w \cdot$ abgewiesene Zusagen $- c \cdot$ Gästestunden Wartezeit.
+**Reservierung:** Nettowert je Abend = bediente Gäste $- w \cdot$ trotz Zusage abgewiesene Gäste $- c \cdot$ Gästestunden Wartezeit.
 """
     )
 
 with st.expander("🚧 Wo die Annahmen enden"):
     st.markdown(
         """
-- Gruppenverteilungen, Verweildauern, Umbauzeit, Geduld, Preis einer abgewiesenen Zusage und Wartewert sind **gesetzte Annahmen**, nicht aus Betriebsdaten geschätzt. Für Umbauzeiten beim Zusammenstellen von Tischen nannte keine gesichtete Quelle Minuten.
+- Gruppenverteilungen, Verweildauern, Umbauzeit, Geduld, Preis je trotz Zusage abgewiesenem Gast und Wartewert sind **gesetzte Annahmen**, nicht aus Betriebsdaten geschätzt. Für die Umbauzeit beim Zusammenstellen von Tischen hat die Demo keinen Beleg aus der Literatur.
 - Das Modell kennt **keine Überbuchung**, keine No-Shows, keine Stoßzeiten (die Last ist konstant), keine Gruppenverkleinerung und **keinen leer gehaltenen Tisch**, der auf einen Nachbartisch wartet; die Umbauzeit ist nur eine Zusatzzeit.
 - Der Grundriss kennt nur ein Raster mit fünf Spalten und direkte Nachbarn, keine Wege und keine Küche.
-- Die Reservierungsrechnung nutzt sieben Tische und 22 Anfragen und ein 30-Minuten-Raster; „beste Planlänge“ hängt am gesetzten Preis einer abgewiesenen Zusage.
-- Die Live-Rechnung nutzt wenige Läufe; die Messreihen nutzen mehr Läufe und feste Zufalls-Seeds. Dass der beste Mix zum Gruppenmix passt, ist aus der Restaurantliteratur bekannt; zur Robustheit gegen eine falsch geschätzte Verteilung wurde nichts gefunden.
+- Die Reservierungsrechnung nutzt sieben Tische und 22 Anfragen und ein 30-Minuten-Raster; „beste Planlänge“ hängt am gesetzten Preis je trotz Zusage abgewiesenem Gast.
+- Die Live-Rechnung nutzt wenige Läufe; die Messreihen nutzen mehr Läufe und feste Zufalls-Seeds. Dass der Tischmix zu den Gruppengrößen passen soll, steht auch in der Restaurantliteratur (Vidotto 2007, S. 70–73).
 """
     )
     st.markdown("**Annahmen im Überblick**")

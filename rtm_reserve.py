@@ -3,7 +3,7 @@
 Annahme nach der GEPLANTEN Dauer (Planungsfaktor f mal Mittel der Gruppengröße): eine Anfrage wird angenommen, wenn ein passender Tisch in dem geplanten Zeitfenster frei ist
 (kleinster passender Tisch). Die WIRKLICHE Dauer ist lognormal mit dem Mittel der Gruppengröße und dem Variationskoeffizienten `cv`. Überzieht ein Gast, wartet die Folgegruppe;
 muss sie länger als die Wartegrenze `tol` warten, geht sie (zugesagt, aber abgewiesen). Gemeinsame Zufallszahlen für alle f: derselbe Abend wird mit jedem Faktor durchgespielt.
-Nettowert = bediente Gäste − w · abgewiesene Zusagen − c · Gästestunden Wartezeit der Bedienten (w und c sind Annahmen)."""
+Nettowert = bediente Gäste − w · trotz Zusage abgewiesene Gäste − c · Gästestunden Wartezeit der Bedienten (w und c sind Annahmen)."""
 
 import math
 from dataclasses import dataclass
@@ -80,7 +80,7 @@ class ReserveStudy:
     accepted: float
 
     def net(self, w: float, c: float) -> float:
-        """Nettowert je Abend: bediente Gäste − w · abgewiesene Zusagen − c · Gästestunden Wartezeit (Mittel über die Abende)."""
+        """Nettowert je Abend: bediente Gäste − w · trotz Zusage abgewiesene Gäste − c · Gästestunden Wartezeit (Mittel über die Abende)."""
         return self.served - w * self.lost - c * self.wait_gh
 
 

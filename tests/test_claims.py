@@ -118,7 +118,7 @@ def test_tischwahl_best_fit_gegen_worst_fit_und_restaurantgroesse():
 
 
 def test_reservierung_bester_planungsfaktor_haengt_am_preis():
-    """Befund 7: Nettowert = bedient − w · abgewiesene Zusagen − c · Gästestunden Wartezeit; 3000 Abende, F-Raster 0,5 bis 1,5."""
+    """Befund 7: Nettowert = bedient − w · trotz Zusage abgewiesene Gäste − c · Gästestunden Wartezeit; 3000 Abende, F-Raster 0,5 bis 1,5."""
     table = {}
     for tol in (15.0, 30.0):
         for cv in (0.25, 0.5, 0.75):
